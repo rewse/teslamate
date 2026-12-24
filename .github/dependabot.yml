@@ -10,7 +10,6 @@ updates:
       - dependency-name: "astral-sh/setup-uv"
       - dependency-name: "gitleaks/gitleaks-action"
       - dependency-name: "rewse/*"
-      - dependency-name: "trufflesecurity/trufflehog"
     groups:
       fork-actions:
         patterns:
