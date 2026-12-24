@@ -1,0 +1,56 @@
+name: Pullfrog
+run-name: ${{ inputs.name || github.workflow }}
+
+# Pullfrog's server dispatches this workflow with these inputs, so keep them.
+on:
+  workflow_dispatch:
+    inputs:
+      prompt:
+        type: string
+        description: Agent prompt
+      name:
+        type: string
+        description: Run name
+
+permissions:
+  contents: read
+
+jobs:
+  pullfrog:
+    name: Pullfrog
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # Pullfrog authenticates the run to its server with an OIDC token.
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      # The pre-push hook runs the linters through Nix, as the lint job does.
+      - name: Set up Nix and the store cache
+        uses: ./.github/actions/setup-nix
+        with:
+          purpose: lint
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+
+      - name: Setup Aikido Safe Chain
+        uses: rewse/actions/setup-safe-chain@f1c755cd2c3f1d85c36f5821950a38e4bd109575 # v2.3.5
+
+      # rewse/actions/pullfrog pins the Pullfrog release, which rewse/actions
+      # reviews and distributes through its auto-tagged releases.
+      - name: Run agent
+        uses: rewse/actions/pullfrog@f1c755cd2c3f1d85c36f5821950a38e4bd109575 # v2.3.5
+        with:
+          prompt: ${{ inputs.prompt }}
+        env:
+          AWS_BEARER_TOKEN_BEDROCK: ${{ secrets.AWS_BEARER_TOKEN_BEDROCK }}
+          AWS_REGION: us-east-1
+          BEDROCK_MODEL_ID: global.openai.gpt-6.2-sol
