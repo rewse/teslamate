@@ -2,7 +2,9 @@
 
 ## Dependencies
 
-Keep `elixir/mix.lock`, `elixir/assets/package-lock.json`, `website/package-lock.json`, and `rust/Cargo.lock` identical to the upstream release the fork is built on. Do not update dependencies in the fork; they arrive with the next upstream release, which the `teslamate-fork-upgrade` skill brings in. A diverging lockfile conflicts on every upgrade and changes the pinned Nix hash. For the same reason, the fork's Dependabot covers only Docker images and GitHub Actions.
+Keep `elixir/mix.lock`, `elixir/assets/package-lock.json`, `website/package-lock.json`, and `rust/Cargo.lock` identical to the upstream release the fork is built on. Do not update dependencies in the fork; they arrive with the next upstream release, which the `teslamate-fork-upgrade` skill brings in. A diverging lockfile conflicts on every upgrade and changes the pinned Nix hash.
+
+For the same reason, the fork has no `.github/dependabot.yml`. Upstream's Dependabot already updates Docker images and GitHub Actions, and a fork-side pull request for the same update conflicts with upstream's at the next upgrade. When an upgrade brings in upstream changes to that file, resolve the conflict by keeping it deleted.
 
 Keep the cooldown settings below, which make each package manager refuse releases younger than four days.
 
@@ -12,6 +14,10 @@ Keep the cooldown settings below, which make each package manager refuse release
 | npm (`elixir/assets/`, `website/`) | `min-release-age=4` in `.npmrc`             |
 
 When the user explicitly asks for a fork-only fix ahead of upstream, run Mix from `elixir/` inside the devenv shell (`direnv exec .`), check that every changed version meets the cooldown, then run `nix run .#update-nix-hashes` and commit the hash in `nix/flake-modules/package.nix` together with the lockfile.
+
+## Repository Security Settings
+
+Turn on only the GitHub security features that report without opening pull requests or taking reports away from upstream: secret scanning with push protection, Dependabot alerts, and CodeQL default setup. Keep Dependabot security updates off, since they open pull requests that duplicate upstream's, and keep private vulnerability reporting off, since vulnerabilities in TeslaMate belong in upstream's private reporting.
 
 ## Pull Requests
 
