@@ -4,7 +4,7 @@
 
 Keep `elixir/mix.lock`, `elixir/assets/package-lock.json`, `website/package-lock.json`, and `rust/Cargo.lock` identical to the upstream release the fork is built on. Do not update dependencies in the fork; they arrive with the next upstream release, which the `teslamate-fork-upgrade` skill brings in. A diverging lockfile conflicts on every upgrade and changes the pinned Nix hash.
 
-For the same reason, the fork has no `.github/dependabot.yml`. Upstream's Dependabot already updates Docker images and GitHub Actions, and a fork-side pull request for the same update conflicts with upstream's at the next upgrade. When an upgrade brings in upstream changes to that file, resolve the conflict by keeping it deleted.
+For the same reason, the fork's `.github/dependabot.yml` updates only the GitHub Actions that appear in the fork's own workflows (`gitleaks.yml`, `pullfrog.yml`, and `trufflehog.yml`) and nothing that upstream also uses. Upstream's Dependabot already updates the rest, and a fork-side pull request for the same update conflicts with upstream's at the next upgrade. When an upgrade brings in upstream changes to that file, keep the fork's version, and when a fork-only workflow starts using another action, add it to `allow`.
 
 Keep the cooldown settings below, which make each package manager refuse releases younger than four days.
 

@@ -1,0 +1,23 @@
+version: 2
+updates:
+  # Upstream's Dependabot updates every dependency that upstream also uses, so
+  # the fork updates only the actions that appear in its own workflows
+  # (gitleaks.yml, pullfrog.yml, and trufflehog.yml); a fork-side update of
+  # anything else conflicts with upstream's at the next upgrade.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    allow:
+      - dependency-name: "astral-sh/setup-uv"
+      - dependency-name: "gitleaks/gitleaks-action"
+      - dependency-name: "rewse/*"
+    groups:
+      fork-actions:
+        patterns:
+          - "*"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 5 # zizmor: ignore[dependabot-cooldown] Dependabot counts whole days, so 5 keeps the 96-hour minimum package age
+      # Own actions are exempt from the cooldown.
+      exclude:
+        - "rewse/*"
