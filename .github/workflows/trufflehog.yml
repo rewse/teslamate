@@ -20,6 +20,6 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - uses: rewse/actions/trufflehog@f1c755cd2c3f1d85c36f5821950a38e4bd109575 # v2.3.5
+      - uses: rewse/actions/trufflehog@61422984102cceceacb8d3c0dddc69d0e24d5709 # v2.3.7
         with:
           extra-args: --exclude-paths=.trufflehog-exclude-paths.txt --results=verified,unknown
