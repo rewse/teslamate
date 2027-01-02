@@ -42,12 +42,12 @@ jobs:
           enable-cache: false
 
       - name: Setup Aikido Safe Chain
-        uses: rewse/actions/setup-safe-chain@f1c755cd2c3f1d85c36f5821950a38e4bd109575 # v2.3.5
+        uses: rewse/actions/setup-safe-chain@61422984102cceceacb8d3c0dddc69d0e24d5709 # v2.3.7
 
       # rewse/actions/pullfrog pins the Pullfrog release, which rewse/actions
       # reviews and distributes through its auto-tagged releases.
       - name: Run agent
-        uses: rewse/actions/pullfrog@f1c755cd2c3f1d85c36f5821950a38e4bd109575 # v2.3.5
+        uses: rewse/actions/pullfrog@61422984102cceceacb8d3c0dddc69d0e24d5709 # v2.3.7
         with:
           prompt: ${{ inputs.prompt }}
         env:
